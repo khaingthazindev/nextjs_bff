@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useActionState} from "react";
 import {
   Box,
   Typography,
@@ -8,9 +8,12 @@ import {
   Stack,
   Checkbox,
 } from "@mui/material";
-import Link from "next/link";
 
 import CustomTextField from "@/app/(DashboardLayout)/components/forms/theme-elements/CustomTextField";
+import {loginAction} from "@/lib/actions/authAction";
+import {useForm} from "react-hook-form";
+import {LoginFormData, LoginFormSchema } from "@/lib/schema/schema";
+import {zodResolver} from "@hookform/resolvers/zod";
 
 interface loginType {
   title?: string;
@@ -18,81 +21,89 @@ interface loginType {
   subtext?: React.ReactNode;
 }
 
-const AuthLogin = ({ title, subtitle, subtext }: loginType) => (
-  <>
-    {title ? (
-      <Typography fontWeight="700" variant="h2" mb={1}>
-        {title}
-      </Typography>
-    ) : null}
+const initialState = {
+  success: '',
+  errors: {
+    username: '',
+    password: '',
+  }
+}
 
-    {subtext}
-
-    <Stack>
-      <Box>
-        <Typography
-          variant="subtitle1"
-          fontWeight={600}
-          component="label"
-          htmlFor="username"
-          mb="5px"
-        >
-          Username
+const AuthLogin = ({ title, subtitle, subtext }: loginType) => {
+  const { register, handleSubmit, watch, formState: { errors} } = useForm<LoginFormSchema>({
+    resolver: zodResolver(LoginFormData)
+  });
+  
+  const [state, login, pending] = useActionState(loginAction, initialState);
+  console.log('state: ', state);
+  console.log('pending: ', pending);
+  
+  return (
+    <>
+      {title ? (
+        <Typography fontWeight="700" variant="h2" mb={1}>
+          {title}
         </Typography>
-        <CustomTextField variant="outlined" fullWidth />
-      </Box>
-      <Box mt="25px">
-        <Typography
-          variant="subtitle1"
-          fontWeight={600}
-          component="label"
-          htmlFor="password"
-          mb="5px"
-        >
-          Password
-        </Typography>
-        <CustomTextField type="password" variant="outlined" fullWidth />
-      </Box>
-      <Stack
-        justifyContent="space-between"
-        direction="row"
-        alignItems="center"
-        my={2}
-      >
-        <FormGroup>
-          <FormControlLabel
-            control={<Checkbox defaultChecked />}
-            label="Remeber this Device"
-          />
-        </FormGroup>
-        <Typography
-          component={Link}
-          href="/"
-          fontWeight="500"
-          sx={{
-            textDecoration: "none",
-            color: "primary.main",
-          }}
-        >
-          Forgot Password ?
-        </Typography>
-      </Stack>
-    </Stack>
-    <Box>
-      <Button
-        color="primary"
-        variant="contained"
-        size="large"
-        fullWidth
-        component={Link}
-        href="/"
-        type="submit"
-      >
-        Sign In
-      </Button>
-    </Box>
-    {subtitle}
-  </>
-);
+      ) : null}
+      
+      {subtext}
+      
+      <form action={login}>
+        <Stack>
+          <Box>
+            <Typography
+              variant="subtitle1"
+              fontWeight={600}
+              component="label"
+              htmlFor="username"
+              mb="5px"
+            >
+              Username
+            </Typography>
+            <CustomTextField
+              variant="outlined"
+              fullWidth
+              name='username'
+              error={!!state?.errors?.username}
+              helperText={state?.errors?.username}
+            />
+          </Box>
+          <Box mt="25px" mb={2}>
+            <Typography
+              variant="subtitle1"
+              fontWeight={600}
+              component="label"
+              htmlFor="password"
+              mb="5px"
+            >
+              Password
+            </Typography>
+            <CustomTextField
+              type="password"
+              variant="outlined"
+              fullWidth
+              name='password'
+              error={!!state?.errors?.password}
+              helperText={state?.errors?.password}
+            />
+          </Box>
+        </Stack>
+        <Box>
+          <Button
+            color="primary"
+            variant="contained"
+            size="large"
+            fullWidth
+            type="submit"
+            disabled={pending}
+          >
+            Sign In
+          </Button>
+        </Box>
+      </form>
+      {subtitle}
+    </>
+  );
+} ;
 
 export default AuthLogin;

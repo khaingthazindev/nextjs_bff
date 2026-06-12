@@ -1,6 +1,6 @@
 import PageContainer from '@/app/(DashboardLayout)/components/container/PageContainer';
 import MovieListUI from "@/app/(DashboardLayout)/movies/MovieListUI";
-import {getAllMovies} from "@/app/api/movieApi";
+import {getAllMovies} from "@/lib/api/movieApi";
 
 const MoviePage = async () => {
   

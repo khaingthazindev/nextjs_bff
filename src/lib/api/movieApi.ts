@@ -1,5 +1,5 @@
-import axiosInstance from "../axiosInstance";
-import {ApiResponse, Movie} from "../types/movies";
+import axiosInstance from "../../app/axiosInstance";
+import {ApiResponse, Movie} from "../../app/types/movies";
 
 export async function getAllMovies():Promise<Movie[]>
 {

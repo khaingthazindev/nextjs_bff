@@ -1,5 +1,5 @@
-import {Review} from "../types/reviews";
-import axiosInstance from "../axiosInstance";
+import {Review} from "../../app/types/reviews";
+import axiosInstance from "../../app/axiosInstance";
 
 export async function getAllReviewByMovieId(movieId:string):Promise<Review[]>
 {

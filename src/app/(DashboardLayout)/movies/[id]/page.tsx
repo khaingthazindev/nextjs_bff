@@ -1,6 +1,8 @@
 import PageContainer from '@/app/(DashboardLayout)/components/container/PageContainer';
 import MovieDetailUI from "@/app/(DashboardLayout)/movies/[id]/MovieDetailUI";
-import {getMovieById} from "@/app/api/movieApi";
+import {getMovieById} from "@/lib/api/movieApi";
+import {Button, Grid} from "@mui/material";
+import React from "react";
 
 interface MovieDetailPageProps {
   params: {
@@ -14,7 +16,15 @@ const MovieDetailPage = async ({params}: MovieDetailPageProps) => {
   
   return (
     <PageContainer title="Movie List" description="this is Sample page">
-      <h1>Detail</h1>
+      <Button
+        color="primary"
+        variant="contained"
+        href={`/movies`}
+        type="submit"
+        style={{marginBottom: "10px"}}
+      >
+        Back
+      </Button>
       {
         movie && <MovieDetailUI movie={movie} />
       }

@@ -12,6 +12,7 @@ import {
 } from "@mui/material";
 
 import { IconListCheck, IconMail, IconUser } from "@tabler/icons-react";
+import { logoutAction } from "@/lib/actions/authAction";
 
 const Profile = () => {
   const [anchorEl2, setAnchorEl2] = useState(null);
@@ -21,6 +22,10 @@ const Profile = () => {
   const handleClose2 = () => {
     setAnchorEl2(null);
   };
+  
+  const logoutHandler = () => {
+    logoutAction();
+  }
 
   return (
     <Box>
@@ -83,11 +88,10 @@ const Profile = () => {
         </MenuItem>
         <Box mt={1} py={1} px={2}>
           <Button
-            href="/authentication/login"
             variant="outlined"
             color="primary"
-            component={Link}
             fullWidth
+            onClick={logoutHandler}
           >
             Logout
           </Button>
