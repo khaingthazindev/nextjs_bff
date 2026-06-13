@@ -1,5 +1,5 @@
 import PageContainer from '@/app/(DashboardLayout)/components/container/PageContainer';
-import MovieDetailUI from "@/app/(DashboardLayout)/movies/[id]/MovieDetailUI";
+import MovieDetailUI from "@/app/(DashboardLayout)/movies/components/MovieDetailUI";
 import {getMovieById} from "@/lib/api/movieApi";
 import {Button, Grid} from "@mui/material";
 import React from "react";

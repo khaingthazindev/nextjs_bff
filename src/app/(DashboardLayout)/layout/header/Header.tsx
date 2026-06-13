@@ -5,6 +5,7 @@ import Link from 'next/link';
 // components
 import Profile from './Profile';
 import { IconBellRinging, IconMenu } from '@tabler/icons-react';
+import {useAuthenticated} from "@/lib/hooks/utils";
 // import getAuthToken from "@/lib/api/utils";
 
 interface ItemType {
@@ -12,6 +13,7 @@ interface ItemType {
 }
 
 const Header = ({toggleMobileSidebar}: ItemType) => {
+  const isAuth = useAuthenticated();
 
   // const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   // const lgDown = useMediaQuery((theme) => theme.breakpoints.down('lg'));
@@ -63,16 +65,19 @@ const Header = ({toggleMobileSidebar}: ItemType) => {
           </Badge>
 
         </IconButton>
-        <Box flexGrow={1} />
-        {
+        {/*
+        <Box flexGrow={1} >
           <Stack spacing={1} direction="row" alignItems="center">
+            {
+              !isAuth &&
               <Button variant="contained" component={Link} href="/authentication/login"   disableElevation color="primary" >
                   Login
               </Button>
+            }
               <Profile />
           </Stack>
-        }
-        
+        </Box>
+        */}
       </ToolbarStyled>
     </AppBarStyled>
   );

@@ -8,10 +8,10 @@ import {
   TableRow,
   Chip, Button
 } from '@mui/material';
-import DashboardCard from '@/app/(DashboardLayout)//components/shared/DashboardCard';
+import DashboardCard from '@/app/(DashboardLayout)/components/shared/DashboardCard';
 import {Movie} from "@/app/types/movies";
-import Link from "next/link";
 import React from "react";
+import MovieDeleteActionBtn from "@/app/(DashboardLayout)/movies/components/MovieDeleteActionBtn";
 
 interface MovieListUIProps {
   movies: Movie[]
@@ -77,6 +77,17 @@ const MovieListUI = ({movies}: MovieListUIProps) => {
                   </Typography>
                 </TableCell>
                 <TableCell>
+                  <Button
+                    color="primary"
+                    variant="contained"
+                    href={`/movies/edit/${movie._id}`}
+                    type="submit"
+                  >
+                    Edit
+                  </Button>
+                  &nbsp;&nbsp;
+                  <MovieDeleteActionBtn id={movie._id}/>
+                  &nbsp;&nbsp;
                   <Button
                     color="primary"
                     variant="contained"
